@@ -1,54 +1,139 @@
-#Production ML Inference Service
-###Overview
+# Production ML Inference Service  
+**FastAPI • Prometheus • Docker • CI/CD**
 
-This project demonstrates a production-oriented machine learning inference microservice built with FastAPI.
+A production-oriented machine learning inference microservice demonstrating how trained models are operationalized into deployable, observable, and configurable systems.
 
-Unlike notebook-based ML prototypes, this service focuses on deployment readiness, observability, runtime configurability, and reproducible execution using Docker.
+---
 
-###Key Features
--REST-based prediction endpoint (/predict)
--Health check endpoint (/health)
--Runtime configuration endpoint (/params)
--Prometheus-compatible metrics endpoint (/metrics)
--Structured JSON logging
--Dockerized deployment
+## Overview
 
-###Architectural Decisions
--FastAPI for lightweight, async-first inference serving.
--Pydantic schemas for strict request validation and predictable API contracts.
--Prometheus telemetry for latency and request monitoring.
--Runtime parameter tuning to allow threshold changes without redeployment.
--Docker containerization to eliminate environment drift.
+This project simulates a real-world ML deployment pipeline.  
+Instead of focusing on model training, it focuses on:
 
-###Observability
-The service exposes:
--http_requests_total
--http_request_latency_seconds
--model_inference_latency_seconds
+- Model serving architecture
+- Observability and monitoring
+- Runtime configuration management
+- Containerized deployment
+- CI-based validation
 
-These metrics simulate real-world ML monitoring practices.
+It demonstrates how ML systems transition from notebooks to production services.
 
-####Why This Matters
+---
 
-Most ML projects stop at model training.
-This project demonstrates how models are operationalized in production systems, including monitoring, configuration management, and environment isolation.
+## Architecture
 
-# Production ML Inference Service (FastAPI + Prometheus + Docker)
+The service is modularized into clearly separated layers:
 
-A minimal, production-style ML inference microservice:
-- `/predict` for inference
-- `/params` for runtime tuning (no restart)
-- `/metrics` Prometheus metrics
-- `/health` health check
-- Dockerized for portable deployment
+- **Model Layer** – Loads serialized model artifacts
+- **API Layer** – REST endpoints using FastAPI
+- **Schema Layer** – Pydantic-based request/response validation
+- **Config Layer** – Runtime parameter management
+- **Telemetry Layer** – Prometheus metrics and latency tracking
 
-## Quickstart (Local)
+This separation improves maintainability and production readiness.
+
+---
+
+## API Endpoints
+
+| Endpoint   | Method | Purpose |
+|------------|--------|----------|
+| `/predict` | POST   | Perform model inference |
+| `/health`  | GET    | Service health check |
+| `/metrics` | GET    | Prometheus-compatible metrics |
+| `/params`  | GET    | Retrieve runtime parameters |
+| `/params`  | POST   | Update runtime parameters |
+
+---
+
+## Observability
+
+Integrated Prometheus metrics:
+
+- `http_requests_total`
+- `http_request_latency_seconds`
+- `model_inference_latency_seconds`
+
+These metrics simulate real-world ML monitoring patterns used in production systems.
+
+---
+
+## Runtime Configuration
+
+Supports dynamic updates without restarting the service:
+
+- `threshold`
+- `max_batch_size`
+- `allow_unknown_fields`
+
+This mimics real deployment environments where model behavior must adapt without downtime.
+
+---
+
+## Dockerized Deployment
+
+The service is containerized using a lightweight Python base image.
+
+Build:
 
 ```bash
-python -m venv venv
-# Windows: venv\Scripts\activate
-# Mac/Linux: source venv/bin/activate
-pip install -r requirements.txt
+docker build -t ml-inference-service .
+```
 
-python scripts/train_dummy_model.py
-uvicorn app.main:app --reload
+Run:
+
+```bash
+docker run -p 8000:8000 ml-inference-service
+```
+
+Access:
+
+```
+http://localhost:8000/docs
+```
+
+---
+
+## Continuous Integration
+
+Automated testing via GitHub Actions:
+
+- Python environment setup
+- Dependency installation
+- Test execution with pytest
+- CI validation on push and pull requests
+
+This ensures reproducibility and deployment safety.
+
+---
+
+## Why This Project Matters
+
+Most ML portfolios stop at training models.
+
+This project demonstrates:
+
+- Deployment mindset
+- System design awareness
+- Observability integration
+- Containerized environments
+- CI/CD familiarity
+
+It reflects real-world ML engineering practices beyond experimentation.
+
+---
+
+## Future Improvements
+
+- Add model versioning
+- Add authentication layer
+- Add async batch inference
+- Integrate OpenTelemetry tracing
+- Add Kubernetes deployment manifests
+
+---
+
+## Author
+
+Rajanika Debnath  
+AI/ML Engineer
